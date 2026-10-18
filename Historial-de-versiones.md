@@ -1,5 +1,52 @@
 # Historial de versiones
 
+## v0.1.5-beta.35 — 11 de octubre de 2026 · la beta definitiva (35.ª entrega)
+
+**X (Twitter) sin claves, con FxTwitter**
+- El adaptador de X usa ahora la **API pública de FxTwitter** (FxEmbed, MIT): **sin cuenta
+  y sin claves**. Trae la **galería de un usuario** (@usuario, paginada) y un **post
+  concreto** (pegando su enlace o su id).
+- **Búsqueda por palabra/hashtag: no** — X no la sirve sin sesión y FxTwitter responde 404;
+  el programa lo explica y sugiere las plataformas que sí buscan.
+- **Cortesía**: retardo explícito entre peticiones (FXTWITTER_PAUSA, 1,2 s) y un tope de
+  páginas (FXTWITTER_MAX_PAGINAS), muy por debajo del límite de FxTwitter, para no
+  comportarse como un bot. Los vídeos y GIF se ignoran (esto es de fotos).
+
+---
+
+## v0.1.5-beta.34 — 11 de octubre de 2026 · la beta definitiva (34.ª entrega)
+
+**Pinterest: configurar la API, más claro**
+- El aviso de credenciales decía «en app/config.py»; ahora indica **tu config_local.py**,
+  recuerda que **una línea comentada no cuenta** y explica el paso a paso (app + token
+  OAuth + código de país para la búsqueda global).
+- La plantilla local trae ya las líneas **activas y vacías**:
+  PINTEREST_ACCESS_TOKEN y PINTEREST_COUNTRY_CODE, con las instrucciones al lado.
+
+---
+
+## v0.1.5-beta.33 — 11 de octubre de 2026 · la beta definitiva (33.ª entrega)
+
+**Arreglado el «401 autenticación rechazada» de DeviantArt**
+- El token de DeviantArt **caduca a la hora** y el adaptador lo seguía usando: tras un rato,
+  todas las consultas daban 401. Ahora se **renueva antes** de caducar y, si el sitio lo
+  rechaza igualmente, se **renueva y se reintenta** una vez.
+- Comprobado con la API real: búsquedas por **palabra clave** («kuromi», «cinnamoroll») con
+  resultados, y renovación correcta tanto con token caducado como inválido.
+
+---
+
+## v0.1.5-beta.32 — 11 de octubre de 2026 · la beta definitiva (32.ª entrega)
+
+**DeviantArt: configurar la API es más fácil**
+- El aviso de credenciales decía «en app/config.py»; ahora indica **tu config_local.py**
+  (el que está junto al ejecutable), recuerda que **una línea comentada no cuenta** y da el
+  enlace donde se crean las claves.
+- La plantilla local trae ya las líneas **activas y vacías**:
+  DEVIANTART_CLIENT_ID y DEVIANTART_CLIENT_SECRET (antes estaban comentadas).
+
+---
+
 ## v0.1.5-beta.31 — 11 de octubre de 2026 · la beta definitiva (31.ª entrega)
 
 **Avisos: se abren al pulsarlos**
